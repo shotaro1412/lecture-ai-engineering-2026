@@ -15,6 +15,7 @@
 import argparse
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
 from app import tools
 
@@ -27,7 +28,23 @@ server = MCPServer(
 # 第3回と同じ関数を、そのまま MCP のツールとして公開する。docstring と型ヒントが説明文になる
 server.tool()(tools.search_glossary)
 
-# TODO(宿題・基礎): get_lecture_summary も公開しよう
+server.tool()(tools.get_lecture_summary)
+
+
+def make_quiz(lecture: int) -> str:
+    """指定した回の用語から確認問題1問と正解を返す。問題を先に、正解は求められたら示す。
+
+    復習のクイズ依頼に使う。lectureは用語が用意された回の番号（1始まりの整数）。
+    範囲外では利用可能な回と直し方を実行エラーとして返す。別の回へ勝手に変更しない。
+    """
+    try:
+        return tools.make_quiz(lecture)
+    except ValueError as error:
+        # 入力の問題は意図した実行エラー。予期しない内部例外とは分ける。
+        raise ToolError(str(error)) from error
+
+
+server.tool()(make_quiz)
 
 
 def main() -> None:

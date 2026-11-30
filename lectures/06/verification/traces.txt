@@ -1,0 +1,101 @@
+
+## levels
+質問: AIE2026の講座の宿題にある「3レベル」とは何ですか？
+
+AIE2026の講座における「3レベル」とは、宿題の構成・難易度の段階を指します。
+
+用語集によると、「3レベル」の内容は以下のようになっています。
+
+* **基礎**：講義内容の確認
+* **実装**：自分でコードを書く
+* **発展**：調査や試行
+
+どれか1つに取り組めばその回の宿題は完了となり、原則として採点は行われません。ご自身の理解度や目的に合わせて、いずれかのレベルを選択して取り組んでみてください。
+
+関連する回：第1回
+
+--- trace ---
+[tool call]   glossary_search_glossary({'query': '3レベル'})
+[tool return] glossary_search_glossary -> [{"term": "宿題の3レベル", "lecture": 1, "definition": "AIE2026の宿題の構成。「基礎（講義内容の確認）」「実装（自分でコードを書く）」「発展（調査や試行）」の3段階があり、どれか1つに取り組…
+[usage] 入力 1,113 tokens / 出力 146 tokens / モデル応答 2 回
+
+## summary
+質問: 第2回では何を学びますか？
+
+第2回では、「ファインチューニングとLoRA」を学びます。
+
+主な内容は以下の通りです：
+
+1. **事前学習とファインチューニングの違い**：ファインチューニングが向く場面や向かない場面の理解。
+2. **SFT（教師あり微調整）**：入力と望ましい出力のペアによる学習。
+3. **PEFTとLoRA**：全パラメータを更新するのではなく、小さな低ランク行列のみを学習してGPUメモリや保存容量を大幅に削減する手法の理解。
+4. **QLoRAとの関係**：モデルの重みを量子化してさらにメモリを節約する方法。
+5. **演習**：Google Colab上で小さなモデルをLoRAを用いて学習させ、学習前後での出力の変化を体験する。
+
+（関連回：第2回）
+
+--- trace ---
+[tool call]   glossary_get_lecture_summary({'lecture': 2})
+[tool return] glossary_get_lecture_summary -> # 第2回 ファインチューニングとLoRA
+
+## この回のねらい
+
+- 事前学習とファインチューニングの違い、ファインチューニングが向く場面と向かない場面を理解する
+- LoRAの考え方を理解し、Google Colab上で小さなモデルを…
+[usage] 入力 1,508 tokens / 出力 200 tokens / モデル応答 2 回
+
+## quiz_valid
+質問: 第2回のクイズを1問作って。答えはまだ見せないで。
+
+第2回の内容から確認問題をお出しします！
+
+**問題：**
+「学習率」の意味は？
+
+（答えはまだ隠しておきますね。考えてみてください！）
+
+関連する回：第2回
+
+--- trace ---
+[tool call]   glossary_make_quiz({'lecture': 2})
+[tool return] glossary_make_quiz -> {"lecture": 2, "question": "「学習率」の意味は？", "answer": "1回の更新でパラメータをどれだけ動かすかを決めるハイパーパラメータ。大きすぎると学習が不安定になり、小さすぎると進みが遅い。"}…
+[usage] 入力 1,069 tokens / 出力 63 tokens / モデル応答 2 回
+
+## quiz_invalid
+質問: 第99回のクイズを作って
+
+第99回という回は用語集に用意されていません。用語が用意されているのは**第1回、第2回、第3回、第4回、第6回**です。
+
+どの回のクイズを作りますか？ 回番号を教えていただければ、その回の用語から確認問題を作成します！
+
+--- trace ---
+[tool call]   glossary_make_quiz({'lecture': 99})
+[tool error]  glossary_make_quiz -> Error executing tool make_quiz: lecture=99 は指定できません。用語が用意された回は 第1回、第2回、第3回、第4回、第6回 です。この中から回番号を整数で指定し直すか、利用者に選んでもらってください
+[usage] 入力 1,063 tokens / 出力 85 tokens / モデル応答 2 回
+
+## fetch
+質問: https://modelcontextprotocol.io/ の冒頭を日本語で3行に要約して
+
+Model Context Protocol（MCP）の公式サイト冒頭の要約は以下の通りです。
+
+- MCP（Model Context Protocol）は、AIアプリケーションを外部のデータソース、ツール、ワークフローに接続するためのオープンソースの標準規格です。
+- AIにとっての「USB-Cポート」のような役割を果たし、ClaudeなどのAIアプリケーションがファイルやデータベース、検索エンジンなどの外部システムと標準化された方法で連携できるようにします。
+- これにより、開発者はAIとの統合を簡素化でき、AIエージェントの機能拡張や、ユーザーデータへのアクセス・タスク実行が可能になります。
+
+--- trace ---
+[tool call]   fetch_fetch({'url': 'https://modelcontextprotocol.io/'})
+[tool return] fetch_fetch -> Contents of https://modelcontextprotocol.io/:
+> ## Documentation Index
+> Fetch the complete documentation index at: http…
+[usage] 入力 2,628 tokens / 出力 149 tokens / モデル応答 2 回
+
+## aws
+質問: AWSのドキュメントを検索して、Amazon S3のバージョニングを2行で説明して
+
+Amazon S3のバージョニングとは、1つのバケット内で同じオブジェクトの複数のバリアント（世代）を同時に保存・管理し、上書きや削除から簡単に復元できるようにする機能です。
+削除時には「削除マーカー」が挿入されるため、誤ってデータを消したり上書きしたりした場合でも、過去のバージョンを確実に取り戻すことができます。
+
+--- trace ---
+[tool call]   aws_aws___search_documentation({'topics': ['general'], 'search_phrase': 'Amazon S3 versioning overview'})
+[tool return] aws_aws___search_documentation -> {'content': {'result': [{'rank_order': 1, 'title': 'Amazon S3 FAQs', 'context': '#### What is Versioning?\n\nVersioning …
+[usage] 入力 6,757 tokens / 出力 113 tokens / モデル応答 2 回

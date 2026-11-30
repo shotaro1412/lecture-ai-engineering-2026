@@ -1,0 +1,22 @@
+[server] glossary: コマンドで起動（uv run python -m app.mcp_server）
+モデルに見えているツール: 3 個
+
+[glossary_search_glossary]
+  講座の用語集から用語を検索し、定義と、どの回で扱うかを返す。
+
+  AIエンジニアリングの用語や、この講座（AIE2026）に固有の言葉について
+  答える前に使うこと。query には調べたい用語を1つだけ入れる（例: "LoRA"）。
+  引数: {"query": {"title": "Query", "type": "string"}}
+
+[glossary_get_lecture_summary]
+  指定した回（1始まりの整数）の講義の要点を返す。
+
+  「第3回では何を学ぶ？」のように、回の内容や関係を聞かれたときに使う。
+  引数: {"lecture": {"title": "Lecture", "type": "integer"}}
+
+[glossary_make_quiz]
+  指定した回の用語から確認問題1問と正解を返す。問題を先に、正解は求められたら示す。
+
+  復習のクイズ依頼に使う。lectureは用語が用意された回の番号（1始まりの整数）。
+  範囲外では利用可能な回と直し方を実行エラーとして返す。別の回へ勝手に変更しない。
+  引数: {"lecture": {"title": "Lecture", "type": "integer"}}

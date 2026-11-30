@@ -1,0 +1,25 @@
+{
+  "base_tag": "lec06-start",
+  "base_commit": "03d0fd36d58ada1ac1366c0d485ac103ef44ca52",
+  "client_unchanged": true,
+  "client_sha256": "cdbe7ebeac9c861f8c43a61c871df05031f51f73ace05a1997e90bf49afbfdc0",
+  "local_tool_counts": {
+    "before": 1,
+    "after": 3
+  },
+  "all_tools_after": 9,
+  "completed_live_cases": 6,
+  "tests": 29,
+  "versions": {
+    "pydantic-ai-slim": "2.57.0",
+    "google-genai": "2.31.0",
+    "mcp": "2.3.0",
+    "fastmcp-slim": "4.1.0",
+    "pytest": "9.1.1"
+  },
+  "hashes": {
+    "app/tools.py": "4bf94821e39ff793d30ddfe3a25d3c55ae02d398f1498469b130262de4f06db3",
+    "app/mcp_server.py": "c2b6e6e8ac45ba4a19cfe48bca04834180a0d144f55d11e553e0899b11312593",
+    "app/mcp_servers.json": "f176de4dacd176b1a026dd5c0517e17d83acea1df5d54e921156a9ac69127b0b"
+  }
+}

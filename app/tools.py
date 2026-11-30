@@ -126,3 +126,25 @@ def search_graph(query: str) -> str:
         return json.dumps({"error": str(e)}, ensure_ascii=False)
     except APIError as e:
         return json.dumps({"error": api_error_message(e.code)}, ensure_ascii=False)
+
+
+def make_quiz(lecture: int) -> str:
+    """指定した回の用語から、確認問題1問と正解を返す。
+
+    「第2回の確認問題を1問出して」のような復習依頼に使う。
+    lectureは1始まりの整数。用語が用意された回だけ指定できる。
+    問題を先に提示し、正解は求められたら示す。範囲外では利用可能な回を案内する。
+    """
+    import random
+
+    glossary = load_glossary()
+    available = sorted({entry["lecture"] for entry in glossary})
+    if type(lecture) is not int or lecture not in available:
+        choices = "、".join(f"第{n}回" for n in available)
+        raise ValueError(
+            f"lecture={lecture!r} は指定できません。用語が用意された回は {choices} です。"
+            "この中から回番号を整数で指定し直すか、利用者に選んでもらってください。"
+        )
+    term = random.choice([entry for entry in glossary if entry["lecture"] == lecture])
+    return json.dumps({"lecture": lecture, "question": f"「{term['term']}」の意味は？",
+                       "answer": term["definition"]}, ensure_ascii=False)

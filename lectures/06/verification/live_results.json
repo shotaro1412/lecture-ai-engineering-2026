@@ -1,0 +1,274 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "client_source_sha256": "cdbe7ebeac9c861f8c43a61c871df05031f51f73ace05a1997e90bf49afbfdc0",
+  "runs": [
+    {
+      "id": "levels",
+      "stage": "local",
+      "question": "AIE2026の講座の宿題にある「3レベル」とは何ですか？",
+      "started_at": "2026-11-30T04:36:15.145978+00:00",
+      "status": "success",
+      "answer": "AIE2026の講座における「3レベル」とは、宿題の構成・難易度の段階を指します。\n\n用語集によると、「3レベル」の内容は以下のようになっています。\n\n* **基礎**：講義内容の確認\n* **実装**：自分でコードを書く\n* **発展**：調査や試行\n\nどれか1つに取り組めばその回の宿題は完了となり、原則として採点は行われません。ご自身の理解度や目的に合わせて、いずれかのレベルを選択して取り組んでみてください。\n\n関連する回：第1回",
+      "usage": {
+        "input_tokens": 1113,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 146,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "audio_seconds": 0,
+        "details": {
+          "text_prompt_tokens": 1113
+        },
+        "cost": "0.0006989",
+        "requests": 2,
+        "tool_calls": 1
+      },
+      "events": [
+        {
+          "kind": "call",
+          "name": "glossary_search_glossary",
+          "args": {
+            "query": "3レベル"
+          }
+        },
+        {
+          "kind": "return",
+          "name": "glossary_search_glossary",
+          "content": "[{\"term\": \"宿題の3レベル\", \"lecture\": 1, \"definition\": \"AIE2026の宿題の構成。「基礎（講義内容の確認）」「実装（自分でコードを書く）」「発展（調査や試行）」の3段階があり、どれか1つに取り組めばその回の宿題は完了。原則として採点はしない。\", \"related\": [\"answer-md\"]}]"
+        }
+      ],
+      "trace": "\n--- trace ---\n[tool call]   glossary_search_glossary({'query': '3レベル'})\n[tool return] glossary_search_glossary -> [{\"term\": \"宿題の3レベル\", \"lecture\": 1, \"definition\": \"AIE2026の宿題の構成。「基礎（講義内容の確認）」「実装（自分でコードを書く）」「発展（調査や試行）」の3段階があり、どれか1つに取り組…\n[usage] 入力 1,113 tokens / 出力 146 tokens / モデル応答 2 回\n",
+      "seconds": 2.381
+    },
+    {
+      "id": "summary",
+      "stage": "local",
+      "question": "第2回では何を学びますか？",
+      "started_at": "2026-11-30T04:36:17.528172+00:00",
+      "status": "success",
+      "answer": "第2回では、「ファインチューニングとLoRA」を学びます。\n\n主な内容は以下の通りです：\n\n1. **事前学習とファインチューニングの違い**：ファインチューニングが向く場面や向かない場面の理解。\n2. **SFT（教師あり微調整）**：入力と望ましい出力のペアによる学習。\n3. **PEFTとLoRA**：全パラメータを更新するのではなく、小さな低ランク行列のみを学習してGPUメモリや保存容量を大幅に削減する手法の理解。\n4. **QLoRAとの関係**：モデルの重みを量子化してさらにメモリを節約する方法。\n5. **演習**：Google Colab上で小さなモデルをLoRAを用いて学習させ、学習前後での出力の変化を体験する。\n\n（関連回：第2回）",
+      "usage": {
+        "input_tokens": 1508,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 200,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "audio_seconds": 0,
+        "details": {
+          "text_prompt_tokens": 1508
+        },
+        "cost": "0.0009524",
+        "requests": 2,
+        "tool_calls": 1
+      },
+      "events": [
+        {
+          "kind": "call",
+          "name": "glossary_get_lecture_summary",
+          "args": {
+            "lecture": 2
+          }
+        },
+        {
+          "kind": "return",
+          "name": "glossary_get_lecture_summary",
+          "content": "# 第2回 ファインチューニングとLoRA\n\n## この回のねらい\n\n- 事前学習とファインチューニングの違い、ファインチューニングが向く場面と向かない場面を理解する\n- LoRAの考え方を理解し、Google Colab上で小さなモデルをLoRAで学習させる\n\n## 要点\n\n1. **事前学習とファインチューニング**：事前学習で汎用的な言語能力を身につけたモデルを、目的に合うデータで追加学習させるのがファインチューニング。\n2. **向く場面・向かない場面**：出力形式や口調、特定タスクの振る舞いを身につけさせるのに向く。新しい事実や頻繁に変わる情報は、ツールや外部データで参照させるほうが向くことが多い。\n3. **SFT**：入力と望ましい出力のペアで学習させる。データの質と形式が結果を大きく左右する。\n4. **PEFTとLoRA**：全パラメータを更新せず、小さな低ランク行列だけを学習する。必要なGPUメモリと保存容量を大きく減らせる。主なハイパーパラメータはランク r、学習率、エポック数。\n5. **QLoRAとの関係**：QLoRAはベースモデルの重みを4bitに量子化して保持し、その上でLoRAのアダプタだけを学習する方法。重みのメモリが減る一方、学習は速くならず、量子化の誤差で出力が変わることがある。演習ではモデルがT4に載るためLoRAで学習し、4bitで読み込んだときの違いは発展で確かめる。\n6. **過学習に注意**：学習に使わない検証データで性能を確かめる。\n\n## 演習で体験すること\n\n- Colab上で小さなモデル（Qwen3.5-0.8B）を架空FAQのデータでLoRA学習させ、JSON形式の遵守率と内容正解率を学習前後で比べる\n- 形式は学習で身につくが、FAQにない質問への判断（確認を求めるか断定するか）までは保証されないことを確かめる\n\n## 関連用語\n\n事前学習 / ファインチューニング / SFT / PEFT / LoRA / ランク / QLoRA / 量子化 / 学習率 / エポック / 過学習 / ハルシネーション\n"
+        }
+      ],
+      "trace": "\n--- trace ---\n[tool call]   glossary_get_lecture_summary({'lecture': 2})\n[tool return] glossary_get_lecture_summary -> # 第2回 ファインチューニングとLoRA\n\n## この回のねらい\n\n- 事前学習とファインチューニングの違い、ファインチューニングが向く場面と向かない場面を理解する\n- LoRAの考え方を理解し、Google Colab上で小さなモデルを…\n[usage] 入力 1,508 tokens / 出力 200 tokens / モデル応答 2 回\n",
+      "seconds": 2.547
+    },
+    {
+      "id": "quiz_valid",
+      "stage": "local",
+      "question": "第2回のクイズを1問作って。答えはまだ見せないで。",
+      "started_at": "2026-11-30T04:36:20.076462+00:00",
+      "status": "success",
+      "answer": "第2回の内容から確認問題をお出しします！\n\n**問題：**\n「学習率」の意味は？\n\n（答えはまだ隠しておきますね。考えてみてください！）\n\n関連する回：第2回",
+      "usage": {
+        "input_tokens": 1069,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 63,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "audio_seconds": 0,
+        "details": {
+          "text_prompt_tokens": 1069
+        },
+        "cost": "0.0004782",
+        "requests": 2,
+        "tool_calls": 1
+      },
+      "events": [
+        {
+          "kind": "call",
+          "name": "glossary_make_quiz",
+          "args": {
+            "lecture": 2
+          }
+        },
+        {
+          "kind": "return",
+          "name": "glossary_make_quiz",
+          "content": "{\"lecture\": 2, \"question\": \"「学習率」の意味は？\", \"answer\": \"1回の更新でパラメータをどれだけ動かすかを決めるハイパーパラメータ。大きすぎると学習が不安定になり、小さすぎると進みが遅い。\"}"
+        }
+      ],
+      "trace": "\n--- trace ---\n[tool call]   glossary_make_quiz({'lecture': 2})\n[tool return] glossary_make_quiz -> {\"lecture\": 2, \"question\": \"「学習率」の意味は？\", \"answer\": \"1回の更新でパラメータをどれだけ動かすかを決めるハイパーパラメータ。大きすぎると学習が不安定になり、小さすぎると進みが遅い。\"}…\n[usage] 入力 1,069 tokens / 出力 63 tokens / モデル応答 2 回\n",
+      "seconds": 2.308
+    },
+    {
+      "id": "quiz_invalid",
+      "stage": "local",
+      "question": "第99回のクイズを作って",
+      "started_at": "2026-11-30T04:36:22.385139+00:00",
+      "status": "success",
+      "answer": "第99回という回は用語集に用意されていません。用語が用意されているのは**第1回、第2回、第3回、第4回、第6回**です。\n\nどの回のクイズを作りますか？ 回番号を教えていただければ、その回の用語から確認問題を作成します！",
+      "usage": {
+        "input_tokens": 1063,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 85,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "audio_seconds": 0,
+        "details": {
+          "text_prompt_tokens": 1063
+        },
+        "cost": "0.0005314",
+        "requests": 2,
+        "tool_calls": 0
+      },
+      "events": [
+        {
+          "kind": "call",
+          "name": "glossary_make_quiz",
+          "args": {
+            "lecture": 99
+          }
+        },
+        {
+          "kind": "error",
+          "name": "glossary_make_quiz",
+          "content": "Error executing tool make_quiz: lecture=99 は指定できません。用語が用意された回は 第1回、第2回、第3回、第4回、第6回 です。この中から回番号を整数で指定し直すか、利用者に選んでもらってください。"
+        }
+      ],
+      "trace": "\n--- trace ---\n[tool call]   glossary_make_quiz({'lecture': 99})\n[tool error]  glossary_make_quiz -> Error executing tool make_quiz: lecture=99 は指定できません。用語が用意された回は 第1回、第2回、第3回、第4回、第6回 です。この中から回番号を整数で指定し直すか、利用者に選んでもらってください\n[usage] 入力 1,063 tokens / 出力 85 tokens / モデル応答 2 回\n",
+      "seconds": 1.989
+    },
+    {
+      "id": "fetch",
+      "stage": "fetch",
+      "question": "https://modelcontextprotocol.io/ の冒頭を日本語で3行に要約して",
+      "started_at": "2026-11-30T04:36:24.374710+00:00",
+      "status": "error",
+      "error": "MCPError: Connection closed",
+      "seconds": 0.609
+    },
+    {
+      "id": "aws",
+      "stage": "all",
+      "question": "AWSのドキュメントを検索して、Amazon S3のバージョニングを2行で説明して",
+      "started_at": "2026-11-30T04:36:24.983737+00:00",
+      "status": "error",
+      "error": "MCPError: Connection closed",
+      "seconds": 0.437
+    },
+    {
+      "id": "fetch",
+      "stage": "fetch",
+      "question": "https://modelcontextprotocol.io/ の冒頭を日本語で3行に要約して",
+      "started_at": "2026-11-30T04:36:50.096920+00:00",
+      "status": "success",
+      "answer": "Model Context Protocol（MCP）の公式サイト冒頭の要約は以下の通りです。\n\n- MCP（Model Context Protocol）は、AIアプリケーションを外部のデータソース、ツール、ワークフローに接続するためのオープンソースの標準規格です。\n- AIにとっての「USB-Cポート」のような役割を果たし、ClaudeなどのAIアプリケーションがファイルやデータベース、検索エンジンなどの外部システムと標準化された方法で連携できるようにします。\n- これにより、開発者はAIとの統合を簡素化でき、AIエージェントの機能拡張や、ユーザーデータへのアクセス・タスク実行が可能になります。",
+      "usage": {
+        "input_tokens": 2628,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 149,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "audio_seconds": 0,
+        "details": {
+          "text_prompt_tokens": 2628
+        },
+        "cost": "0.0011609",
+        "requests": 2,
+        "tool_calls": 1
+      },
+      "events": [
+        {
+          "kind": "call",
+          "name": "fetch_fetch",
+          "args": {
+            "url": "https://modelcontextprotocol.io/"
+          }
+        },
+        {
+          "kind": "return",
+          "name": "fetch_fetch",
+          "content": "Contents of https://modelcontextprotocol.io/:\n> ## Documentation Index\n> Fetch the complete documentation index at: https://modelcontextprotocol.io/llms.txt\n> Use this file to discover all available pages before exploring further.\n\n# What is the Model Context Protocol (MCP)?\n\nMCP (Model Context Prot",
+          "content_excerpt": true,
+          "content_chars": 3841,
+          "content_sha256": "28cdc7bf9212eefae47812686415a01d98415a8b20115735c044b28b444a69d1"
+        }
+      ],
+      "trace": "\n--- trace ---\n[tool call]   fetch_fetch({'url': 'https://modelcontextprotocol.io/'})\n[tool return] fetch_fetch -> Contents of https://modelcontextprotocol.io/:\n> ## Documentation Index\n> Fetch the complete documentation index at: http…\n[usage] 入力 2,628 tokens / 出力 149 tokens / モデル応答 2 回\n",
+      "seconds": 4.073
+    },
+    {
+      "id": "aws",
+      "stage": "all",
+      "question": "AWSのドキュメントを検索して、Amazon S3のバージョニングを2行で説明して",
+      "started_at": "2026-11-30T04:36:54.171000+00:00",
+      "status": "success",
+      "answer": "Amazon S3のバージョニングとは、1つのバケット内で同じオブジェクトの複数のバリアント（世代）を同時に保存・管理し、上書きや削除から簡単に復元できるようにする機能です。\n削除時には「削除マーカー」が挿入されるため、誤ってデータを消したり上書きしたりした場合でも、過去のバージョンを確実に取り戻すことができます。",
+      "usage": {
+        "input_tokens": 6757,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 113,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "audio_seconds": 0,
+        "details": {
+          "text_prompt_tokens": 6757
+        },
+        "cost": "0.0023096",
+        "requests": 2,
+        "tool_calls": 1
+      },
+      "events": [
+        {
+          "kind": "call",
+          "name": "aws_aws___search_documentation",
+          "args": {
+            "topics": [
+              "general"
+            ],
+            "search_phrase": "Amazon S3 versioning overview"
+          }
+        },
+        {
+          "kind": "return",
+          "name": "aws_aws___search_documentation",
+          "content": "{'content': {'result': [{'rank_order': 1, 'title': 'Amazon S3 FAQs', 'context': '#### What is Versioning?\\n\\nVersioning allows you to preserve, retrieve, and restore every version of every object stored in an Amazon S3 bucket. Once you enable Versioning for a bucket, Amazon S3 preserves existing obj",
+          "content_excerpt": true,
+          "content_chars": 4832,
+          "content_sha256": "c152ab76114794568fed95e100c5b3b7726e926341bb3dfeec1130e286cae803"
+        }
+      ],
+      "trace": "\n--- trace ---\n[tool call]   aws_aws___search_documentation({'topics': ['general'], 'search_phrase': 'Amazon S3 versioning overview'})\n[tool return] aws_aws___search_documentation -> {'content': {'result': [{'rank_order': 1, 'title': 'Amazon S3 FAQs', 'context': '#### What is Versioning?\\n\\nVersioning …\n[usage] 入力 6,757 tokens / 出力 113 tokens / モデル応答 2 回\n",
+      "seconds": 4.604
+    }
+  ]
+}

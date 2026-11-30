@@ -24,7 +24,7 @@
 質問：「AIE2026の講座の宿題にある『3レベル』とは何ですか？」
 
 ```text
-[tool call] glossary_search_glossary({'query': '3レベル'})
+[tool call]   glossary_search_glossary({'query': '3レベル'})
 ```
 
 用語集の内容が戻り、モデルは基礎・実装・発展、どれか1つで完了と説明した。モデル応答は2回。採点方法についての回答も配布用語集の記述に沿うが、実際の成績・修了条件は講座の最新案内を確認するものであり、この実験が成績処理を確認したわけではない。
@@ -45,7 +45,7 @@
 質問：「https://modelcontextprotocol.io/ の冒頭を日本語で3行に要約して」
 
 ```text
-[tool call] fetch_fetch({'url': 'https://modelcontextprotocol.io/'})
+[tool call]   fetch_fetch({'url': 'https://modelcontextprotocol.io/'})
 ```
 
 トップページは同一ホスト内のintro文書へリダイレクトされ、MCPが外部のデータやツールとAIアプリを接続する規格であることを日本語3項目に要約した。公開パッケージであっても、プロセスが動くのは手元の環境である。
@@ -57,7 +57,7 @@
 質問：「AWSのドキュメントを検索して、Amazon S3のバージョニングを2行で説明して」
 
 ```text
-[tool call] aws_aws___search_documentation({'topics': ['general'], 'search_phrase': 'Amazon S3 versioning overview'})
+[tool call]   aws_aws___search_documentation({'topics': ['general'], 'search_phrase': 'Amazon S3 versioning overview'})
 ```
 
 モデルはドキュメント検索の結果を読んで、同一オブジェクトの複数世代と削除マーカーについて2行で説明した。ただし最後の「過去のバージョンを確実に取り戻すことができます」は条件を省略した過大な表現。AWS公式文書では、versionIdを指定した永久削除や古い世代の永久削除は復元できない。**接続・ツール呼び出しの成功と、最終回答の完全な正確さは別**と記録した。
@@ -100,7 +100,7 @@
 質問：「第2回のクイズを1問作って。答えはまだ見せないで。」
 
 ```text
-[tool call] glossary_make_quiz({'lecture': 2})
+[tool call]   glossary_make_quiz({'lecture': 2})
 ```
 
 実際には「学習率の意味」を問う問題が返った。正解の定義もツール結果としてモデルへ渡ったが、最終回答には正解を表示せず、問題だけを提示した。選ばれた用語はランダムなので、再実行で別の問題になることがある。
@@ -112,7 +112,7 @@
 質問：「第99回のクイズを作って」
 
 ```text
-[tool call] glossary_make_quiz({'lecture': 99})
+[tool call]   glossary_make_quiz({'lecture': 99})
 [tool error] glossary_make_quiz -> Error executing tool make_quiz: lecture=99 は指定できません。用語が用意された回は 第1回、第2回、第3回、第4回、第6回 です。この中から回番号を整数で指定し直すか、利用者に選んでもらってください。
 ```
 

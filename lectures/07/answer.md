@@ -57,37 +57,41 @@
     }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`：E2H2X3ZLOCJRYQ
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
-```text
+2026-12-07T06:01:13.643000+00:00（UTC、AWS CLIによるLambda直接呼び出し）
 
+```text
+Using model: us.amazon.nova-lite-v1:0
+Bedrock response: {"output": {"message": {"content": [{"text": "1. **ユーザーの反応とフィードバック**: ユーザーの反応とフィードバックを確認することで、システムの使いやすさや改善点を把握できます。\n\n2. **エラーの発生状況**: エラーやバグの発生状況をチェックし、ユーザーが遭遇する可能性のある問題点を特定します。\n\n3. **チャットの品質**: AIの回答の適切性と正確性を評価し、期待される品質基準に沿っているか確認します。\n\n4. **システムのパフォーマンス**: 応答時間や処理速度などのシステムパフォーマンスを確認し、ユーザー体験を向上させるための改善点を見つけます。\n\n5. **セキュリティとプライバシー**: データの取り扱い方やセキュリティ対策を点検し、ユーザーの個人情報が適切に保護されているか確認します。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 25, "outputTokens": 182, "totalTokens": 207, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+REPORT RequestId: e028743c-7de3-4f21-8988-fac86288ea6e	Duration: 6639.34 ms	Billed Duration: 6996 ms	Memory Size: 128 MB	Max Memory Used: 92 MB	Init Duration: 356.24 ms
 ```
 
-- 気づき・疑問：自分のアカウントでNova Liteを直接試すと、日次トークン枠を理由に ThrottlingException が返った。教材のLambdaにはこのエラー時に講座の共有Bedrockロールを使う処理がある。アプリからの切り替え結果はデプロイ後に確かめる。
+- 気づき・疑問：自分のアカウントでNova Liteを直接試すと、日次トークン枠を理由に ThrottlingException が返った。教材のLambdaにはこのエラー時に講座の共有Bedrockロールを使う処理がある。CloudWatch Logsで共有ロールへの切り替えとNova Liteの応答を確認した。
 
 ## 宿題
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎のデプロイ前。AWS上のstate保存先を作り、初回planまで確認。アプリのapplyと認証・応答の確認はこれから。
+- どこまで進んだか：初回デプロイと実装の再デプロイ・比較を実施。招待ユーザーによるブラウザからの初回ログインと回答表示は確認待ち。
 - やったこと：配布タグ `lec07-start` を基に、ローカルで画面の本番ビルド、Terraform の書式確認と構成検証を行った。講座用StudentロールでSSO接続し、非公開のstate用S3バケットを作成。us-east-1でS3バックエンドに接続した。
-- 構成と公開範囲（配布コードから確認）：画面は CloudFront が非公開 S3 から取得する。Cognito の利用者作成は管理者に限られ、API Gateway の `POST /chat` は Cognito 認証を要求する。認証後は Lambda が Nova Lite を呼ぶ。モデル利用と実行時間は CloudWatch Logs で照合する予定。
+- 構成と公開範囲（配布コードから確認）：CloudFront の画面と設定ファイルは HTTP 200。元の S3 は非公開。Cognito は招待制で、トークンを付けずに API Gateway の POST /chat を呼ぶと HTTP 401 だった。Lambda が Bedrock を呼び、CloudWatch Logs にモデル名、usage、実行時間が記録された。
 - ローカル検証：`npm ci` と `npm run build` が成功。`terraform fmt -check`、`terraform init -backend=false -lockfile=readonly`、`terraform validate` が成功。Terraform は 1.17.2。
-- 月額試算の設計：1人が1日10回、月20日使う場合は200回。1回の入力を I、出力を O トークンとし、Nova Lite の講義例の単価では推論費は 200 × (0.06 × I ＋ 0.24 × O) ÷ 1,000,000 米ドル。デプロイ後にログの usage を代入し、単価を照合する。
-- AI ツールを使った箇所と、自分で確かめた範囲：Codex が構成の読み取りとローカル検証を実施。受講者はStudentロールの表示を確認し、CLI接続を承認した。CodexはSTSの実行先と実際のplanを照合した。
+- 月額試算の設計：1人 × 1日10回 × 20日 = 月200問。ログで観測した入力25、出力182トークンが毎回続くと仮定すると、推論費は 200 × (25 × 0.00006 ＋ 182 × 0.00024) ÷ 1000 = 約0.009036米ドル／月。無料枠控除前。S3、API Gateway、配信、Lambda、ログ等は含まない。[AWS公式の地域別単価](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json)
+- AI ツールを使った箇所と、自分で確かめた範囲：受講者がStudentロールとCLI接続を確認し、デプロイを依頼した。CodexがTerraformの計画と適用、実装変更、HTTP応答とクラウド上の比較ログの検証を行った。招待ユーザーによるブラウザからの初回ログインと回答表示は確認待ち。
 - 気づき・疑問：
 
 ### 実装 の記録
 
 <!-- 実装まで進んだら書きます。 -->
 
-- 変更したところと理由：
-- plan の差分（最後の行と、変わるリソース）：
-- 変更の前後の結果（同じ質問での違い）：
-- 戻し方と、戻した結果：
+- 変更したところと理由：Lambda の maxTokens を512から128へ変更。出力を抑えたとき、5項目の説明を最後まで返せるか確認するため。
+- plan の差分（最後の行と、変わるリソース）：Plan: 0 to add, 1 to change, 0 to destroy. Lambda の source_code_hash をインプレース更新した。適用結果は0件追加、1件変更、0件削除。
+- 変更の前後の結果（同じ質問での違い）：公開アプリを構成するLambdaにAWS CLIから同じ質問「AIチャットを公開した後に確認する項目を5つ挙げ、それぞれの理由を一文で説明してください。」を空の履歴で各1回送った。入力はいずれも25トークン。変更前は182トークンで5項目すべてを説明し、end_turnで終了（6639.34 ms）。変更後は128トークンで4項目目の冒頭で途切れ、max_tokensで終了（6561.36 ms）。上限短縮で回答が未完になった。時間差は各1回の観測。
+- 戻し方と、戻した結果：maxTokensを512に戻し、Lambdaだけが更新対象であることをplanで確認してから再適用する。現在の公開版は128のまま。切り戻しは未実施。
 
 ### 発展1 の記録
 
@@ -122,6 +126,6 @@
 <!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
      期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
 
-- 片付けの状況：state用のS3バケットを作成済み。演習中は保持し、利用終了時に片付ける。
+- 片付けの状況：利用中。アプリ動作の確認・提出後に利用終了時期を決め、アプリとstate用バケットを削除する予定。
 - `terraform destroy` の最後の行：
 - state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：

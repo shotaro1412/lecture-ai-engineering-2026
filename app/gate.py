@@ -32,9 +32,16 @@ BASELINE = ROOT / "data" / "eval" / "lec08_baseline.json"
 MLFLOW_DIR = ROOT / ".cache" / "mlflow"
 EXPERIMENT = "lec08-gate"
 
-# 回答の中の出典「第N回・PDF p.N」。N（回）を取り出す
-CITATION = re.compile(r"第\s*(\d+)\s*回\s*[・･、,]?\s*PDF\s*p\.?\s*\d+")
-CHECK_NAMES = {"citation": "出典", "searched": "検索", "no_search_error": "検索エラーなし", "expected_lecture": "根拠の回"}
+# 1つの出典内のページ列（p.51, p.52 や p.51–53）を、その回に対応付ける。
+PAGE_INTERVAL = r"(\d+)(?:\s*[-–—〜～]\s*(?:p\.?\s*)?(\d+))?"
+CITATION = re.compile(
+    r"第\s*(?P<lecture>\d+)\s*回\s*[・･、,]?\s*PDF\s*pp?\.?\s*"
+    rf"(?P<pages>{PAGE_INTERVAL}(?:\s*[,、，・]\s*(?:p\.?\s*)?{PAGE_INTERVAL})*)"
+)
+CHECK_NAMES = {
+    "citation": "出典", "searched": "検索", "no_search_error": "検索エラーなし",
+    "expected_lecture": "根拠の回", "retrieved_pages": "出典のページ",
+}
 
 # 答えを決めるもの（モデル・指示・参照データ・行動・物差し）と、run に記録する項目の対応
 CATEGORIES = {
@@ -156,13 +163,23 @@ def check_answer(answer: str, called: list[str], search_errors: list[str], expec
 
     retrieved は、検索で取得したページの (回, ページ) の集まり。例: {(2, 51), (2, 52)}
     """
-    cited = {int(n) for n in CITATION.findall(answer)}
-    # TODO(第8回 宿題・実装): 回答に書いたページが retrieved に含まれるかを確かめるルールを足そう
+    citations = list(CITATION.finditer(answer))
+    cited = {int(match["lecture"]) for match in citations}
+    pages_match = bool(citations)
+    for match in citations:
+        lecture = int(match["lecture"])
+        for first, last in re.findall(PAGE_INTERVAL, match["pages"]):
+            start, end = int(first), int(last or first)
+            # 巨大な範囲も展開せず、取得済みページで区間全体を覆えるかを調べる。
+            count = sum(1 for n, page in retrieved if n == lecture and start <= page <= end)
+            if start > end or count != end - start + 1:
+                pages_match = False
     return {
         "citation": bool(cited),
         "searched": "search_materials" in called,
         "no_search_error": not search_errors,
         "expected_lecture": expect_lecture in cited,
+        "retrieved_pages": pages_match,
     }
 
 
